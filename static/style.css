@@ -1,0 +1,977 @@
+/* Importando a fonte Poppins do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Variáveis para cores (Nova paleta: Azul e Escuro) */
+:root {
+    /* Cores Primárias (Azuis) */
+    --primary-blue: #007BFF; /* Azul principal */
+    --dark-blue: #0056b3; /* Azul mais escuro (hover) */
+    --light-blue: #66A3FF; /* Azul claro (para destaque/mensagens) */
+
+    /* Cores de Fundo e Texto (Modo Escuro) */
+    --background-dark: #121212; /* Fundo principal escuro */
+    --surface-dark: #1E1E1E; /* Superfície de cards e containers */
+    --text-light: #E0E0E0; /* Texto principal claro */
+    --text-secondary: #B0B0B0; /* Texto secundário/data */
+    
+    /* Cores de Ação */
+    --success-green: #28a745; 
+    --danger-red: #dc3545; /* Cor de perigo (vermelho) */
+    --danger-red-hover: #bd2130; /* Vermelho escuro no hover */
+    --border-color: #333333; /* Borda sutil */
+}
+
+/* Estilos globais e de corpo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-dark);
+    color: var(--text-light); 
+    min-width: 100%;
+}
+
+/* Cabeçalho */
+header {
+    height: 9vh;
+    background-color: var(--primary-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    font-weight: 600;
+    flex-direction: column;
+}
+
+header .logo {
+    width: auto;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+header .logo img {
+    width: 50px;
+    height: auto;
+}
+
+header nav {
+    position: absolute;
+    right: 0;
+    padding-right: 50px;
+}
+
+/* Corpo principal */
+main {
+    flex: 1;
+    min-height: 80vh;
+    display: flex;
+    background-color: var(--background-dark);
+}
+
+.inicio {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    padding: 20px 0;
+    height: 90vh;
+}
+
+/* Colunas laterais */
+.col-esquerda, .col-direita {
+    width: 25%;
+    height: 100%;
+    background-color: var(--surface-dark); 
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); 
+    position: sticky;
+    top: 0;
+    border: 1px solid var(--border-color);
+}
+
+.col-centro {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Formulário de postagem */
+.form-post {
+    width: 100%;
+    height: auto;
+    background-color: var(--surface-dark); 
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    border: none;
+    flex-shrink: 0;
+}
+
+.form-post form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-post label {
+    font-weight: 600;
+    color: var(--primary-blue); 
+}
+
+.form-post input, .form-post textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--surface-dark); 
+    border: 1px solid var(--border-color); 
+    color: var(--text-light); 
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-post input:focus, .form-post textarea:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+}
+
+.form-post button {
+    padding: 12px 20px;
+    background-color: var(--primary-blue); 
+    color: var(--text-light);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.form-post button:hover {
+    background-color: var(--dark-blue); 
+    transform: translateY(-2px);
+}
+
+/* Classe para exibir mensagens */
+.mensagem {
+    background-color: var(--success-green); 
+    color: var(--text-light);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.mensagem.erro {
+    background-color: var(--danger-red); 
+}
+
+/* Feed de postagens com scroll */
+.feed {
+    width: 100%;
+    height: 600px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Chrome, Edge e Safari */
+.feed::-webkit-scrollbar {
+    display: none;
+}
+
+/* Efeito para a foto de perfil */
+.post-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-blue); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-header img:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Estilo de cada postagem */
+.feed .post {
+    width: 100%;
+    background-color: var(--surface-dark); 
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4); 
+    padding: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--border-color);
+}
+
+.feed .post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* Cabeçalho do post */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color); 
+}
+
+.post-header img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-blue); 
+}
+
+.post-header p {
+    color: var(--text-light); 
+    font-weight: 500;
+    margin: 0;
+}
+
+.post-header p:last-child {
+    font-size: 12px;
+    color: var(--text-secondary); 
+    margin-left: auto;
+}
+
+/* Conteúdo */
+.post-content h2 {
+    color: var(--primary-blue); 
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.post-content p {
+    color: var(--text-light); 
+    line-height: 1.6;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+/* Ações (Editar / Excluir) */
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 15px; 
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5); 
+    transition: all 0.3s ease;
+    background-color: var(--primary-blue);
+}
+
+/* Botão EDITAR */
+.btn.editar {
+    background-color: var(--light-blue);
+}
+
+.btn.editar:hover {
+    background-color: var(--primary-blue);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+    border-color: var(--text-light);
+}
+
+/* Botão EXCLUIR */
+.btn.excluir {
+    background-color: var(--danger-red); 
+    color:#0e0e0e;
+}
+
+.btn.excluir:hover {
+    background-color: var(--danger-red-hover);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+    border-color: var(--text-light); 
+}
+
+/* Rodapé */
+footer {
+    height: 3vh;
+    background-color: var(--primary-blue); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+}
+.btn-acesso {
+  background-color: #111; /* Preto fosco */
+  color: white;
+  border: 2px solid white;
+  border-radius: 12px;
+  padding: 6px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-acesso:hover {
+  background-color: var(--border-color);
+  color: #ffffff;
+
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(255,255,255,0.5);
+
+}
+img-404{
+    height: 90vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+img-500{
+    height: 90vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* ======== LOGIN MODERNO ======== */
+#login {
+    width: 100%;
+    flex-grow: 1; /* Permite crescer no espaço disponível */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background-dark);
+}
+
+#login .form-login {
+    width: 400px; /* Largura ajustada */
+    padding: 40px;
+    background-color: var(--surface-dark); /* Fundo sutilmente mais escuro que o background */
+    border: 1px solid var(--primary-blue); /* Borda azul para destaque */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color); /* Sombra mais destacada */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-light);
+    text-align: center;
+}
+
+#login .form-login h2 {
+    font-size: 1.8rem; /* Fonte ligeiramente maior */
+    font-weight: 700;
+    color: var(--primary-blue); /* Título em azul */
+    margin-bottom: 5px;
+}
+
+#login .form-login input {
+    width: 100%;
+    padding: 14px; /* Mais padding */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: var(--surface-darker); /* Fundo do input */
+    color: var(--text-light);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#login .form-login input::placeholder {
+    color: var(--text-secondary);
+}
+
+#login .form-login input:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 8px var(--light-blue);
+}
+
+#login .form-login p {
+    font-size: 0.95rem;
+    color: var(--text-secondary); /* Texto secundário para o link de cadastro */
+}
+
+#login .form-login p a {
+    color: var(--light-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+#login .form-login p a:hover {
+    color: var(--text-light);
+    text-decoration: underline;
+}
+
+#login .form-login .submit-login {
+    background-color: var(--primary-blue); /* Botão de login na cor primária */
+    color: var(--text-light);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px; /* Mais espaço acima do botão */
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4); /* Sombra azul para destaque */
+}
+
+#login .form-login .submit-login:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 123, 255, 0.6);
+}
+
+/* ================= PERFIL (IDÊNTICO AO LOGIN) ================= */
+/* ================= PERFIL (IDÊNTICO AO LOGIN - Versão Imagem) ================= */
+
+/* ======== PERFIL ======== */
+
+#perfil {
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+    padding: 40px 0;
+}
+
+.form-perfil input {
+    margin-bottom: 15px;
+}
+
+.form-perfil button {
+    margin-bottom: 15px;
+}
+
+/* Container principal */
+.form-perfil {
+    width: 420px;
+    padding: 35px;
+    background-color: var(--surface-dark);
+    border: 1px solid var(--primary-blue);
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0, 123, 255, 0.25);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Foto do perfil */
+.foto-perfil {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--primary-blue);
+    box-shadow: 0 0 12px rgba(0, 123, 255, 0.6);
+    margin-bottom: 10px;
+}
+
+/* Título */
+.form-perfil h2 {
+    color: var(--primary-blue);
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* Inputs */
+.form-perfil input[type="text"],
+.form-perfil input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--surface-darker);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Hover e foco */
+.form-perfil input:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 8px var(--light-blue);
+}
+
+/* Botões */
+.submit-perfil {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Botão salvar */
+.submit-perfil[type="submit"] {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.45);
+}
+
+.submit-perfil[type="submit"]:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 123, 255, 0.65);
+}
+
+/* Botão alterar senha */
+a .submit-perfil {
+    background-color: #111;
+    color: white;
+    border: 2px solid white;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+a .submit-perfil:hover {
+    background-color: var(--border-color);
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+/* ======== NOVA SENHA ======== */
+
+#nova-senha {
+    width: 100%;
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Container do formulário */
+.form-novasenha {
+    width: 380px;
+    padding: 40px;
+    background-color: var(--surface-dark);
+    border: 1px solid var(--primary-blue);
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0, 123, 255, 0.25); /* Glow azul */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+/* Título */
+.form-novasenha h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+}
+
+.form-novasenha p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+/* Inputs */
+.form-novasenha input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--surface-darker);
+    color: var(--text-light);
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-novasenha input:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 8px var(--light-blue);
+}
+
+/* Botões */
+.form-novasenha button {
+    width: 100%;
+    padding: 12px 30px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Botão principal */
+.form-novasenha button[type="submit"] {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+}
+
+.form-novasenha button[type="submit"]:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 123, 255, 0.6);
+}
+
+/* Botão cancelar */
+.form-novasenha a button {
+    background-color: #111;
+    border: 2px solid white;
+    color: white;
+    box-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+.form-novasenha a button:hover {
+    background-color: var(--border-color);
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255,255,255,0.5);
+}
+
+/* Removido o estilo .btn-alterar-senha pois não está na imagem */
+/* ======= CADASTRO MODERNO ======= */ 
+/* ======== SEÇÃO DE CADASTRO ======== */
+#cadastro {
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ======== FORMULÁRIO ======== */
+#cadastro .form-cadastro {
+    width: 420px;
+    padding: 40px;
+    background-color: var(--surface-dark);
+    border: 1px solid var(--primary-blue);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+/* ======== TÍTULO ======== */
+#cadastro .form-cadastro h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+/* ======== INPUTS ======== */
+#cadastro .form-cadastro input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--surface-darker);
+    color: var(--text-light);
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#cadastro .form-cadastro input::placeholder {
+    color: var(--text-secondary);
+}
+
+#cadastro .form-cadastro input:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 8px var(--light-blue);
+}
+
+/* ======== BOTÃO ======== */
+#cadastro .form-cadastro .submit-cadastro {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+}
+
+#cadastro .form-cadastro .submit-cadastro:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 123, 255, 0.6);
+}
+
+/* ======== LINK PARA LOGIN ======== */
+#cadastro .form-cadastro p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+#cadastro .form-cadastro p a {
+    color: var(--light-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+#cadastro .form-cadastro p a:hover {
+    color: var(--text-light);
+    text-decoration: underline;
+}
+
+/* ======== DASHBOARD BASE ======== */
+#dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100vw;
+  min-height: calc(100vh - 9vh - 3vh);
+  background-color: #0e0e0e;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* BLOCO SUPERIOR */
+#dados {
+  width: 90%;
+  max-width: 1400px;
+  background-color: #1a1a1a;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+/* SEÇÃO PRINCIPAL */
+#info {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 25px;
+  width: 90%;
+  max-width: 1400px;
+}
+
+/* COLUNAS IGUAIS */
+#dashboard .col-info {
+  flex: 1;
+  background-color: #1f1f1f;
+  border-radius: 14px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  box-shadow: 0 0 25px rgba(0, 123, 255, 0.2);
+  border-top: 3px solid #007bff;
+}
+
+/* TÍTULOS */
+#dashboard .col-info h3 {
+  color: #007bff;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+/* CONTEÚDO DOS POSTS (agora mesmo estilo da tabela) */
+#dashboard .col-info p {
+  background-color: #2a2a2a;
+  margin: 6px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #ddd;
+  font-size: 14px;
+  transition: all 0.3s;
+  border-left: 3px solid transparent;
+}
+
+#dashboard .col-info p:hover {
+  background-color: #333;
+  border-left: 3px solid #007bff;
+  transform: translateX(4px);
+}
+
+/* SCROLL */
+#dashboard .col-info {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #007bff #1f1f1f;
+  max-height: 70vh;
+}
+
+#dashboard .col-info::-webkit-scrollbar {
+  width: 6px;
+}
+
+#dashboard .col-info::-webkit-scrollbar-thumb {
+  background-color: #007bff;
+  border-radius: 10px;
+}
+
+#dashboard .col-info::-webkit-scrollbar-track {
+  background-color: #1f1f1f;
+}
+
+/* ======== TABELAS (USUÁRIOS E POSTS UNIFICADAS) ======== */
+#dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1f1f1f;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.15);
+  font-size: 0.9rem;
+}
+
+#dashboard table th,
+#dashboard table td {
+  padding: 8px 10px;
+  text-align: center;
+  color: #e0e0e0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#dashboard table th {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-size: 0.85rem;
+}
+
+#dashboard table tr:nth-child(even) {
+  background-color: #2a2a2a;
+}
+
+#dashboard table tr:hover {
+  background-color: #333;
+  transition: 0.2s ease;
+}
+
+#dashboard table a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+#dashboard table a:hover {
+  text-decoration: underline;
+}
+
+/* Botões */
+#dashboard table button {
+  background-color: var(--primary-blue, #007bff);
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+#dashboard table button:hover {
+  background-color: var(--dark-blue, #0056b3);
+  transform: translateY(-2px);
+}
+
+#dashboard table td a button {
+  background-color: var(--danger-red, #d9534f);
+}
+
+#dashboard table td a button:hover {
+  background-color: var(--danger-red-hover, #c9302c);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+  #info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #dashboard .col-info {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+
+
+/* Responsividade */
+@media (max-width: 900px) {
+  #info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #dashboard .col-info {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+  }
+}

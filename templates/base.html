@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palestra chat</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="../static/img/download.png" alt="">
+            <h1>Palestra chat</h1>
+        </div>
+
+    <nav>
+        {% if 'user' in session or 'admin' in session %}
+        {% if 'admin' in session %}
+            <a href="/"><button class="btn-acesso">Home</button></a>
+            <a href="/dashboard"><button class="btn-acesso">Área do ADM</button></a>
+        {% endif %}
+        <a href="/perfil"><button class="btn-acesso">Perfil</button></a>
+        <a href="/logout"><button class="btn-acesso">Sair</button></a>
+        {% else %}
+        <a href="/login"><button class="btn-acesso">Entrar</button></a>
+        {% endif %}
+    </nav>
+
+    </header>
+
+    <main>
+
+        {% block conteudo %}{% endblock %}
+
+        
+    </main>
+
+    <footer>
+
+        <p>Meu Blog - Feito com FLASK</p>
+    </footer>
+</body>
+</html>
